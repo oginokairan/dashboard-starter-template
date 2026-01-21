@@ -1,0 +1,25 @@
+sources:
+  postgresql-source:
+    kind: postgres
+    host: ${PG_HOST}
+    port: ${PG_PORT}
+    database: ${PG_DATABASE}
+    user: ${PG_USER}
+    password: ${PG_PASSWORD}
+tools:
+  execute_sql_tool:
+    kind: postgres-execute-sql
+    source: postgresql-source
+    description: Use this tool to execute sql statement. NEVER execute DROP statement.
+  postgres_list_tables:
+    kind: postgres-list-tables
+    source: postgresql-source
+    description: Use this tool to retrieve schema information for all or specified tables. Output format can be simple (only table names) or detailed.
+  list_available_extensions:
+    kind: postgres-list-available-extensions
+    source: postgresql-source
+    description: Discover all PostgreSQL extensions available for installation on this server, returning name, default_version, and description.
+  list_installed_extensions:
+    kind: postgres-list-installed-extensions
+    source: postgresql-source
+    description: List all installed PostgreSQL extensions with their name, version, schema, owner, and description.
